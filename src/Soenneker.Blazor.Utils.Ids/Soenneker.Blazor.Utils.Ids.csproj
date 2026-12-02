@@ -45,6 +45,6 @@
     <ItemGroup>
         <PackageReference Include="Soenneker.Atomics.Longs" Version="11.0.40" />
         <PackageReference Include="Soenneker.Extensions.Long" Version="11.0.252" />
-        <PackageReference Include="Soenneker.Extensions.Spans.Chars" Version="11.0.67" />
+        <PackageReference Include="Soenneker.Extensions.Spans.Chars" Version="11.0.68" />
     </ItemGroup>
 </Project>

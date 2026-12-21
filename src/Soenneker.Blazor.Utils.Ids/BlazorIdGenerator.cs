@@ -84,7 +84,16 @@ public static class BlazorIdGenerator
     {
         ArgumentException.ThrowIfNullOrEmpty(value, parameterName);
 
-        foreach (char character in value)
+        ReadOnlySpan<char> remaining = value.AsSpan();
+        if (remaining.Length >= 8)
+        {
+            int first = remaining.IndexOfAnyExceptInRange('!', '~');
+            if (first < 0)
+                return;
+            remaining = remaining[first..];
+        }
+
+        foreach (char character in remaining)
         {
             if (char.IsWhiteSpace(character))
                 throw new ArgumentException("DOM ID segments cannot contain whitespace.", parameterName);

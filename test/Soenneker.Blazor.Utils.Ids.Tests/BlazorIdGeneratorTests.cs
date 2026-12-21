@@ -15,4 +15,23 @@ public sealed class BlazorIdGeneratorTests : HostedUnitTest
     {
 
     }
+
+    [Test]
+    public void Child_validates_whitespace_after_long_ascii_prefixes()
+    {
+        const string parent = "customer-record-12345";
+        if (BlazorIdGenerator.Child(parent, "日本語") != parent + "-日本語")
+            throw new System.InvalidOperationException();
+
+        try
+        {
+            BlazorIdGenerator.Child(parent + "\u2003", "edit");
+        }
+        catch (System.ArgumentException e) when (e.ParamName == "parentId")
+        {
+            return;
+        }
+
+        throw new System.InvalidOperationException();
+    }
 }
